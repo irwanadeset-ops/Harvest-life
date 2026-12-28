@@ -60,7 +60,7 @@ jobs:
           godot --headless \
             --path Harvest_Life_3D \
             --export-debug "Android" \
-            Harvest_Life_3D/build/HarvestLife3D.apk
+            build/HarvestLife3D.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
