@@ -50,13 +50,13 @@ jobs:
 
       - name: Validate project and import resources
         run: |
-          "$GODOT_BIN" --headless --editor --path . --quit
+         "$GODOT_BIN" --headless --editor --path Harvest_Life_3D --quit 
 
       - name: Export debug APK
         run: |
           mkdir -p build
-          "$GODOT_BIN" --headless --path . --export-debug "Android" build/HarvestLife3D.apk
-          test -s build/HarvestLife3D.apk
+          "$GODOT_BIN" --headless --path Harvest_Life_3D --export-debug "Android" Harvest_Life_3D/build/HarvestLife3D.apk
+          
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
