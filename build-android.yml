@@ -1,0 +1,68 @@
+
+name: Build Harvest Life 3D APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Harvest_Life_3D/**'
+      - '.github/workflows/build-android.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Android APK
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager \
+            "platform-tools" \
+            "platforms;android-36" \
+            "build-tools;36.1.0" \
+            "cmdline-tools;latest" \
+            "ndk;29.0.14206865" \
+            "cmake;3.22.1"
+
+      - name: Setup Godot 4.8
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.8.0
+          use-dotnet: false
+          include-templates: true
+
+      - name: Import Godot project
+        run: |
+          godot --headless --path Harvest_Life_3D --editor --import --quit
+
+      - name: Build Android APK
+        run: |
+          mkdir -p Harvest_Life_3D/build
+          godot --headless \
+            --path Harvest_Life_3D \
+            --export-debug "Android" \
+            Harvest_Life_3D/build/HarvestLife3D.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Harvest-Life-3D-APK
+          path: Harvest_Life_3D/build/HarvestLife3D.apk
+          if-no-files-found: error
