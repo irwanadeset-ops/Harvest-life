@@ -1,0 +1,27 @@
+HARVEST LIFE 3D - BUILD APK ANDROID
+
+This project includes a GitHub Actions workflow:
+.github/workflows/build-android.yml
+
+To build the APK:
+1. Create a GitHub repository for this project.
+2. Extract the contents of this folder into the repository root (so project.godot is at the root).
+3. Commit and push the files to the main branch.
+4. In GitHub, open the Actions tab.
+5. Select "Build Harvest Life 3D Android APK".
+6. Press "Run workflow" and wait for the job to finish.
+7. Open the completed workflow run and download the artifact named
+   "Harvest-Life-3D-Android-APK".
+8. Extract the artifact ZIP to obtain HarvestLife3D.apk.
+
+The workflow installs Java 17, Android SDK components, Godot 4.8 and its
+matching export templates on the GitHub-hosted runner, validates/imports the
+project, then exports a debug APK for arm64 Android devices.
+
+IMPORTANT:
+- The APK is not included in this source ZIP. It is produced by a successful
+  GitHub Actions run.
+- A successful export does not replace real-device testing. Install and test
+  the APK on an Android phone before treating it as a final release.
+- For public Play Store distribution, configure a private release keystore
+  and a signed release export separately. Never commit keystore passwords.
